@@ -474,6 +474,7 @@ button { font: inherit; color: inherit; }
   .footer__nav { justify-content: flex-start; }
 }
 @media (max-width: 760px) {
+  .hero__kicker { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .14em; margin-bottom: 10px; }
   /* en vertical: el texto arriba sobre el color del muro y la foto completa debajo */
   .cota { display: none; }
   .hero { justify-content: space-between; }
