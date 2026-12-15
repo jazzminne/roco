@@ -277,10 +277,10 @@ button { font: inherit; color: inherit; }
 .about__text strong { color: var(--ink); font-weight: 500; }
 
 
-.about__media { position: relative; padding-bottom: 18%; }
-.photo--tall { aspect-ratio: 4 / 5; width: 82%; margin-left: auto; }
+.about__media { position: relative; padding-bottom: 28%; }
+.photo--tall { aspect-ratio: 4 / 3; width: 88%; margin-left: auto; }
 .photo--small {
-  position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 1 / 1;
+  position: absolute; left: 0; bottom: 0; width: 40%; aspect-ratio: 1 / 1;
   border: 10px solid var(--pearl); border-radius: 4px;
 }
 
