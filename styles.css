@@ -275,6 +275,12 @@ button { font: inherit; color: inherit; }
 .about__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
 .about__text > p { color: var(--slate); max-width: 540px; }
 .about__text strong { color: var(--ink); font-weight: 500; }
+.about__text > p.about__ship {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 14px 22px 14px 16px;
+  border: 1px solid var(--steel); border-radius: 999px; background: var(--mist); color: var(--ink); font-size: 15px;
+}
+.about__ship svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sage); stroke-width: 1.4; stroke-linejoin: round; }
+.about__ship b { font-weight: 500; }
 
 
 .about__media { position: relative; padding-bottom: 28%; }
@@ -294,7 +300,8 @@ button { font: inherit; color: inherit; }
 .statement__text em { font-style: normal; color: var(--sage); }
 .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
 .gallery .photo { aspect-ratio: 3 / 4; }
-.gallery .photo:first-child { aspect-ratio: auto; }
+.gallery .photo:first-child { aspect-ratio: auto; position: relative; }
+.gallery .photo:first-child img { position: absolute; inset: 0; }
 
 /* ---------- cotización ---------- */
 .quote {
