@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="img/hero.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231c1814'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23efe7dc' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 700px)">
   <link rel="stylesheet" href="styles.css">
@@ -43,7 +44,7 @@
       </button>
     </div>
 
-    <div class="menu" id="menu" hidden>
+    <div class="menu" id="menu">
       <a href="#nosotros">Nosotros</a>
       <a href="#cotizar">Cotización</a>
       <a href="#contacto">Contacto</a>
@@ -54,26 +55,43 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero__media">
-        <source media="(max-width: 699px)" srcset="img/hero-movil.jpg">
-        <img src="img/hero.jpg" alt="Recámara con cabecera tapizada, buros de madera y lámparas encendidas" fetchpriority="high">
-      </picture>
+      <!-- La foto y sus cotas comparten el mismo "escenario" para que las medidas queden sobre cada mueble -->
+      <div class="hero__stage">
+        <picture>
+          <source media="(max-width: 699px)" srcset="img/hero-movil.jpg">
+          <img src="img/hero.jpg" alt="Recámara con cama tapizada, buró de madera, banca y cortinas de piso a techo" fetchpriority="high">
+        </picture>
+
+        <div class="cota cota--v" style="--x:56.8%; --y:47.2%; --len:13.7%; --d:1.5s" aria-hidden="true">
+          <span class="cota__line"></span>
+          <span class="cota__label"><b>Lámpara de buró</b>Alto: 45 cm</span>
+        </div>
+        <div class="cota cota--h cota--banca" style="--x:45.7%; --y:69%; --len:30.8%; --d:1.8s" aria-hidden="true">
+          <span class="cota__line"></span>
+          <span class="cota__label"><b>Banca tapizada</b>Largo: 160 cm</span>
+        </div>
+        <div class="cota cota--v cota--left cota--cortina" style="--x:88.6%; --y:14%; --len:69.5%; --d:2.1s" aria-hidden="true">
+          <span class="cota__line"></span>
+          <span class="cota__label"><b>Cortina blackout</b>Caída: 260 cm</span>
+        </div>
+      </div>
       <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="hero__content">
-        <p class="hero__kicker reveal" style="--d:.15s">Ixtlán del Río · Nayarit</p>
+        <p class="hero__kicker reveal" style="--d:.2s">Mueblería e interiorismo · Ixtlán del Río</p>
         <h1 id="hero-title" class="hero__title">
-          <span class="hero__line reveal" style="--d:.3s">Muebles hechos</span>
-          <span class="hero__big reveal" style="--d:.5s">a tu medida</span>
+          <span class="reveal" style="--d:.35s">Hecho a</span>
+          <span class="reveal" style="--d:.5s">tu medida</span>
         </h1>
-        <p class="hero__lead reveal" style="--d:.75s">Salas, comedores, recámaras, cocinas y clósets <br>diseñados y fabricados para tu espacio</p>
-        <div class="hero__actions reveal" style="--d:.95s">
-          <a class="btn btn--light" href="#cotizar">Solicitar cotización</a>
-          <a class="btn btn--ghost" href="#contacto">Visitar la tienda</a>
+        <p class="hero__lead reveal" style="--d:.8s">Salas, comedores, recámaras, cocinas y clósets diseñados y fabricados para tu espacio.</p>
+        <div class="hero__actions reveal" style="--d:1s">
+          <a class="btn btn--primary" href="#cotizar">
+            Cotizar mi mueble
+            <span class="btn__chip" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="btn btn--glass" href="#contacto">Ver tiendas</a>
         </div>
       </div>
-
-      <a class="hero__scroll" href="#nosotros" aria-label="Bajar a Nosotros"><span></span></a>
     </section>
 
     <!-- ============ NOSOTROS ============ -->
@@ -180,9 +198,9 @@
             <p class="field__error" id="e-msg">Cuéntanos un poco de tu idea.</p>
           </div>
           <div class="field--full form__foot">
-            <button class="btn btn--light btn--wide" type="submit">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-icon"/></svg>
+            <button class="btn btn--primary btn--wide" type="submit">
               Enviar solicitud por WhatsApp
+              <span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg></span>
             </button>
             <p class="form__note" id="form-status" role="status">Se abrirá WhatsApp con tu solicitud lista para enviar.</p>
           </div>
@@ -201,8 +219,8 @@
           <div class="contact__direct">
             <a class="contact__phone" href="tel:+523241063196">324 106 3196</a>
             <div class="contact__links">
-              <a class="link" href="https://wa.me/523241063196" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-              <a class="link" href="tel:+523241063196">Llamar ahora</a>
+              <a class="cota-link" href="https://wa.me/523241063196" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+              <a class="cota-link" href="tel:+523241063196">Llamar ahora</a>
             </div>
           </div>
         </div>
@@ -217,7 +235,7 @@
               <p class="store__num">Tienda 01</p>
               <h3>Allende 63 Nte.</h3>
               <p>Col. Centro, Ixtlán del Río, Nayarit, C.P. 63940</p>
-              <a class="link" href="https://www.google.com/maps/search/?api=1&query=21.036772134258,-104.36937807386" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="cota-link" href="https://www.google.com/maps/search/?api=1&query=21.036772134258,-104.36937807386" target="_blank" rel="noopener">Cómo llegar</a>
             </div>
           </article>
 
@@ -230,7 +248,7 @@
               <p class="store__num">Tienda 02</p>
               <h3>Av. Emilio M. González 143 Nte.</h3>
               <p>Ixtlán del Río, Nayarit</p>
-              <a class="link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Emilio%20M.%20Gonz%C3%A1lez%20143%20Nte%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="cota-link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Emilio%20M.%20Gonz%C3%A1lez%20143%20Nte%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit" target="_blank" rel="noopener">Cómo llegar</a>
             </div>
           </article>
         </div>
