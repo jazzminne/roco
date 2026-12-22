@@ -9,11 +9,11 @@
   <meta property="og:title" content="ROCO DESIGN · Muebles a la medida">
   <meta property="og:description" content="Diseño y fabricación de muebles a la medida en Ixtlán del Río, Nayarit.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="img/hero-sala-1536.webp">
+  <meta property="og:image" content="img/compartir.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f2123'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23eceeef' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-sala-768.webp 768w, img/hero-sala-1024.webp 1024w, img/hero-sala-1536.webp 1536w" imagesizes="max(100vw, 150svh)">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-sofa-800.webp 800w, img/hero-sofa-1207.webp 1207w" imagesizes="(max-width: 960px) max(100vw, 78svh), max(58vw, 78svh)">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -55,26 +55,11 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- La foto y sus cotas comparten el mismo "escenario" para que las medidas queden sobre cada mueble -->
       <div class="hero__stage">
-        <img src="img/hero-sala-1536.webp"
-             srcset="img/hero-sala-768.webp 768w, img/hero-sala-1024.webp 1024w, img/hero-sala-1536.webp 1536w"
-             sizes="max(100vw, 150svh)" width="1536" height="1024"
-             alt="Sala modular en L tapizada en gris claro, con chaise longue y base de madera" fetchpriority="high">
-
-        <!-- Medidas ilustrativas: ajustarlas a las reales de esta sala -->
-        <div class="cota cota--v" style="--x:4.3%; --y:38.3%; --len:25.6%; --d:1.5s" aria-hidden="true">
-          <span class="cota__line"></span>
-          <span class="cota__label"><b>Brazo</b>Alto: 65 cm</span>
-        </div>
-        <div class="cota cota--h cota--below" style="--x:5.7%; --y:67%; --len:53.9%; --d:1.8s" aria-hidden="true">
-          <span class="cota__line"></span>
-          <span class="cota__label"><b>Sofá modular</b>Largo: 340 cm</span>
-        </div>
-        <div class="cota cota--h" style="--x:59.6%; --y:81.5%; --len:34.8%; --d:2.1s" aria-hidden="true">
-          <span class="cota__line"></span>
-          <span class="cota__label"><b>Chaise longue</b>Largo: 200 cm</span>
-        </div>
+        <img src="img/hero-sofa-1207.webp"
+             srcset="img/hero-sofa-800.webp 800w, img/hero-sofa-1207.webp 1207w"
+             sizes="(max-width: 960px) max(100vw, 78svh), max(58vw, 78svh)" width="1207" height="1561"
+             alt="Sala con sofá en tono café grisáceo, mesa de centro de madera oscura y un cuadro abstracto en la pared" fetchpriority="high">
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
 
@@ -101,8 +86,10 @@
         <div class="about__text">
           <p class="eyebrow">Nosotros</p>
           <h2 id="about-title" class="title">Transformamos espacios con <em>estilo</em>, confort y diseño</h2>
-          <p><strong>ROCO Design | Mueblería &amp; Interiorismo.</strong> Salas, comedores y decoración a tu gusto.</p>
-          <p>También realizamos muebles personalizados para hacer realidad lo que imaginas.</p>
+          <p><strong>ROCO Design | Mueblería &amp; Interiorismo.</strong> Nos apasiona ayudarte a crear espacios cómodos, funcionales y con personalidad en cada detalle.</p>
+          <p>Seleccionamos cuidadosamente nuestro mobiliario y propuestas de interiorismo, buscando combinar diseño, calidad y confort en cada ambiente.</p>
+          <p>Salas, comedores y decoración a tu gusto. También realizamos muebles personalizados para hacer realidad lo que imaginas.</p>
+          <p class="about__thanks">Gracias por elegirnos y permitirnos ser parte de tus espacios.</p>
           <p class="about__ship">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.4v2.6h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
             <span><b>Envíos</b> a todo Nayarit y parte de Jalisco</span>
@@ -125,6 +112,89 @@
         <figure class="photo"><img src="img/comedor-cristal.webp" srcset="img/comedor-cristal-600.webp 600w, img/comedor-cristal.webp 1000w" sizes="(max-width: 960px) 90vw, 40vw" alt="Comedor con cubierta de cristal, base de acero y sillas tapizadas en terciopelo gris con patas negras y doradas" loading="lazy" width="1000" height="1000"></figure>
         <figure class="photo"><img src="img/sala-u.webp" srcset="img/sala-u-600.webp 600w, img/sala-u.webp 864w" sizes="(max-width: 760px) 90vw, (max-width: 960px) 45vw, 28vw" alt="Sala modular en U tapizada en tono arena, con mesa de centro de cristal y madera frente a un ventanal" loading="lazy" width="864" height="1152"></figure>
         <figure class="photo"><img src="img/recamara.webp" srcset="img/recamara-600.webp 600w, img/recamara.webp 864w" sizes="(max-width: 760px) 90vw, (max-width: 960px) 45vw, 28vw" alt="Recámara con cabecera capitonada de terciopelo gris, buros blancos y lámparas de mesa" loading="lazy" width="864" height="1152"></figure>
+      </div>
+    </section>
+
+    <!-- ============ COLECCIONES ============ -->
+    <section class="collections" id="colecciones" aria-labelledby="collections-title">
+      <div class="wrap">
+        <h2 id="collections-title" class="title">Colecciones</h2>
+        <div class="collection">
+          <h3 class="collection__name"><span>01</span>Mobiliario</h3>
+          <ul class="collection__list">
+            <li>Salas</li>
+            <li>Salas reclinables</li>
+            <li>Sillones ocasionales</li>
+            <li>Sillones de masaje</li>
+            <li>Sofá-cama</li>
+            <li>Loveseat</li>
+            <li>Comedores</li>
+            <li>Sillas de comedor</li>
+            <li>Mesas de comedor</li>
+            <li>Bufeteros</li>
+            <li>Mesas de centro</li>
+            <li>Muebles para TV</li>
+            <li>Recibidores</li>
+            <li>Libreros</li>
+            <li>Sillas de oficina</li>
+            <li>Escritorios</li>
+            <li>Bancos para desayunador</li>
+            <li>Chimeneas</li>
+            <li>Percheros</li>
+            <li>Muebles de baño</li>
+            <li>Muebles de cocina</li>
+            <li>Muebles de vinos y café</li>
+            <li>Zapateras</li>
+          </ul>
+        </div>
+        <div class="collection">
+          <h3 class="collection__name"><span>02</span>Descanso</h3>
+          <ul class="collection__list">
+            <li>Recámaras</li>
+            <li>Burós</li>
+            <li>Cómodas</li>
+            <li>Tocadores</li>
+            <li>Taburetes</li>
+            <li>Vanity</li>
+            <li>Pies de cama (bancos)</li>
+            <li>Colchones</li>
+            <li>Almohadas</li>
+          </ul>
+        </div>
+        <div class="collection">
+          <h3 class="collection__name"><span>03</span>Decoración</h3>
+          <ul class="collection__list">
+            <li>Espejos</li>
+            <li>Cuadros</li>
+            <li>Tapetes</li>
+            <li>Plantas</li>
+            <li>Decoración</li>
+            <li>Charolas decorativas</li>
+            <li>Decoración floral</li>
+            <li>Decoración de pared</li>
+            <li>Relojes</li>
+            <li>Cojines</li>
+          </ul>
+        </div>
+        <div class="collection">
+          <h3 class="collection__name"><span>04</span>Iluminación</h3>
+          <ul class="collection__list">
+            <li>Lámparas de mesa</li>
+            <li>Lámparas de piso</li>
+            <li>Candiles</li>
+            <li>Lámparas de techo</li>
+          </ul>
+        </div>
+        <div class="collection">
+          <h3 class="collection__name"><span>05</span>Exterior &amp; jardín</h3>
+          <ul class="collection__list">
+            <li>Salas de jardín</li>
+            <li>Comedores de jardín</li>
+            <li>Sillas para exterior</li>
+            <li>Mesas para exterior</li>
+            <li>Macetas</li>
+          </ul>
+        </div>
       </div>
     </section>
 
