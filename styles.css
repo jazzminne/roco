@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; }
   font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
   color: var(--sage); margin-bottom: 20px;
 }
-.eyebrow--light { color: var(--sage-light); }
+.eyebrow--light { color: var(--mist); }
 .title {
   font-family: var(--display);
   font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em;
@@ -262,11 +262,11 @@ button { font: inherit; color: inherit; }
 .quote {
   position: relative; color: var(--mist); padding: clamp(90px, 10vw, 150px) 0;
   background:
-    linear-gradient(rgba(31, 33, 35, .88), rgba(31, 33, 35, .92)),
-    url("img/sala-piel.jpg") center / cover no-repeat;
+    linear-gradient(90deg, rgba(31, 33, 35, .62) 0%, rgba(31, 33, 35, .5) 40%, rgba(31, 33, 35, .34) 100%),
+    url("img/fondo-comoda.webp") 50% 40% / cover no-repeat;
 }
 .quote__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
-.quote__intro p { color: rgba(236, 238, 239, .74); max-width: 460px; }
+.quote__intro p { color: rgba(236, 238, 239, .94); max-width: 460px; }
 .quote__list { list-style: none; padding: 0; margin: 34px 0 0; }
 .quote__list li {
   position: relative; padding: 14px 0 14px 34px; border-top: 1px solid rgba(236, 238, 239, .16);
@@ -277,7 +277,7 @@ button { font: inherit; color: inherit; }
 .form {
   display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px;
   padding: clamp(28px, 4vw, 52px); border-radius: 18px;
-  background: rgba(247, 247, 246, .05); border: 1px solid rgba(236, 238, 239, .16);
+  background: rgba(31, 33, 35, .58); border: 1px solid rgba(236, 238, 239, .2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
@@ -287,7 +287,7 @@ button { font: inherit; color: inherit; }
   font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
   color: var(--sage-light); margin-bottom: 8px;
 }
-.field label span { color: rgba(236, 238, 239, .5); letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 400; }
+.field label span { color: rgba(236, 238, 239, .7); letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 400; }
 .field input, .field select, .field textarea {
   width: 100%; font: 400 17px/1.4 var(--sans); color: var(--mist);
   background: transparent; border: 0; border-bottom: 1px solid rgba(236, 238, 239, .32);
@@ -301,7 +301,7 @@ button { font: inherit; color: inherit; }
   background-repeat: no-repeat; background-position: right 4px center; padding-right: 26px;
 }
 .field select option { color: var(--ink); background: var(--pearl); }
-.field input::placeholder, .field textarea::placeholder { color: rgba(236, 238, 239, .38); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(236, 238, 239, .6); }
 .field input:focus, .field select:focus, .field textarea:focus { border-bottom-color: var(--mist); }
 .field__error { display: none; margin: 8px 0 0; font-size: 13px; color: #f0a08c; }
 .field.is-invalid .field__error { display: block; }
@@ -405,8 +405,8 @@ button { font: inherit; color: inherit; }
     height: calc(100svh - var(--header-h));
     /* mismo fondo que la sección de cotización */
     background:
-      linear-gradient(rgba(31, 33, 35, .88), rgba(31, 33, 35, .92)),
-      url("img/sala-piel.jpg") center / cover no-repeat, var(--graphite);
+      linear-gradient(rgba(31, 33, 35, .5), rgba(31, 33, 35, .38)),
+      url("img/fondo-comoda.webp") 50% 40% / cover no-repeat, var(--graphite);
     clip-path: inset(0 0 100% 0); visibility: hidden;
     transition: clip-path .55s var(--ease), visibility 0s linear .55s;
   }
@@ -433,6 +433,7 @@ button { font: inherit; color: inherit; }
   .hero__content { padding-top: calc(var(--header-h) + clamp(28px, 6vh, 72px)); }
 
   .about__grid, .quote__grid { grid-template-columns: 1fr; }
+  .quote { background: linear-gradient(rgba(31, 33, 35, .58), rgba(31, 33, 35, .42)), url("img/fondo-comoda.webp") 50% 40% / cover no-repeat; }
   .about__media { max-width: 640px; }
   .gallery { grid-template-columns: 1fr 1fr; }
   .gallery .photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
