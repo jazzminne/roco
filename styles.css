@@ -240,7 +240,7 @@ button { font: inherit; color: inherit; }
 .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
 .gallery .photo { aspect-ratio: 3 / 4; }
 .gallery .photo:first-child { aspect-ratio: auto; position: relative; }
-.gallery .photo:first-child img { position: absolute; inset: 0; }
+.gallery .photo:first-child img { position: absolute; inset: 0; object-position: 50% 100%; }
 
 /* ---------- colecciones ---------- */
 .collections { padding: clamp(90px, 10vw, 150px) 0; background: var(--pearl); }
