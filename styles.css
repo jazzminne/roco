@@ -384,6 +384,10 @@ button { font: inherit; color: inherit; }
 @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
 
 /* ---------- responsive ---------- */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .header__side { gap: 22px; }
+  .header__side a { font-size: 12px; letter-spacing: .1em; }
+}
 @media (max-width: 960px) {
   :root { --header-h: 72px; }
   .header__side { display: none; }
@@ -421,6 +425,7 @@ button { font: inherit; color: inherit; }
   .menu.is-open a:nth-child(2) { transition-delay: .05s; }
   .menu.is-open a:nth-child(3) { transition-delay: .1s; }
   .menu.is-open a:nth-child(4) { transition-delay: .15s; }
+  .menu.is-open a:nth-child(5) { transition-delay: .2s; }
 
   /* hero: la foto llena la pantalla, con el texto arriba, sobre el muro */
   .hero { justify-content: flex-start; }
