@@ -340,6 +340,7 @@ button { font: inherit; color: inherit; }
 .store__num { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
 .store h3 { font-family: var(--display); font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 8px; }
 .store__body > p:not(.store__num) { color: var(--slate); margin-bottom: 8px; }
+.store__links { display: flex; flex-wrap: wrap; column-gap: 28px; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--graphite); color: var(--mist); padding: 64px 0 120px; }
