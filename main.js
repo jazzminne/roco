@@ -82,7 +82,7 @@
       `*Nombre:* ${d.nombre.trim()}`,
       `*Teléfono:* ${d.telefono.trim()}`,
       `*Mueble:* ${d.tipo}`,
-      d.medidas.trim() ? `*Medidas o personas:* ${d.medidas.trim()}` : null,
+      d.medidas.trim() ? `*Medidas del espacio o personas:* ${d.medidas.trim()}` : null,
       d.tela ? `*Tela o tapiz:* ${d.tela}` : null,
       d.madera.trim() ? `*Tipo de madera:* ${d.madera.trim()}` : null,
       "",
