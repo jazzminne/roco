@@ -84,14 +84,16 @@
       `*Mueble:* ${d.tipo}`,
       d.medidas.trim() ? `*Medidas o personas:* ${d.medidas.trim()}` : null,
       d.tela ? `*Tela o tapiz:* ${d.tela}` : null,
-      d.madera ? `*Acabado de madera:* ${d.madera}` : null,
-      `*Tienda:* ${d.tienda}`,
+      d.madera.trim() ? `*Tipo de madera:* ${d.madera.trim()}` : null,
       "",
       `*Idea:* ${d.mensaje.trim()}`,
+      d.foto ? "*Foto de referencia:* Sí, la envío en este chat." : null,
     ].filter((l) => typeof l === "string");
 
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-    status.textContent = "Listo: revisa WhatsApp y presiona enviar para mandarnos tu solicitud.";
+    status.textContent = d.foto
+      ? "Listo: envía tu solicitud en WhatsApp y después adjunta tu foto en el mismo chat."
+      : "Listo: revisa WhatsApp y presiona enviar para mandarnos tu solicitud.";
     status.classList.add("is-ok");
   });
 })();
