@@ -18,7 +18,7 @@
   <link rel="preload" href="fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-sofa-800.webp 800w, img/hero-sofa-1207.webp 1207w" imagesizes="(max-width: 960px) max(100vw, 78svh), max(58vw, 78svh)">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -211,69 +211,111 @@
       <div class="wrap quote__grid">
         <div class="quote__intro">
           <p class="eyebrow eyebrow--light">Cotización sin costo</p>
-          <h2 id="quote-title" class="title title--light">Cotiza tu mueble <em>a la medida</em></h2>
-          <p>Cuéntanos qué necesitas y te respondemos por WhatsApp con ideas, materiales y precio. Si tienes fotos o un dibujo de tu idea, podrás enviarlos en la conversación.</p>
+          <h2 id="quote-title" class="title title--light">Tu estilo, tus muebles, <em>tu elección.</em></h2>
+          <p>En Roco Design hacemos que tus ideas tomen forma. Elige entre nuestros modelos, personaliza telas, colores y acabados, o cotiza ese diseño especial que tienes en mente.</p>
+          <p class="quote__claim">Calidad, diseño y personalización para crear espacios únicos.</p>
+          <h3 class="quote__sub">¿Qué podemos personalizar?</h3>
           <ul class="quote__list">
-            <li>Medidas exactas para tu espacio</li>
-            <li>Maderas, tapices y acabados a elegir</li>
-            <li>Mueblería con envío a domicilio en Nayarit y parte de Jalisco</li>
+            <li><strong>Telas y tapices</strong>Elige telas para muebles en diferentes colores, texturas y materiales para tus sillones, sillas y cabeceras.</li>
+            <li><strong>Acabados de madera</strong>Nogal, parota, encino, roble americano y otras tonalidades disponibles.</li>
+            <li><strong>Medidas y capacidades</strong>Comedores para 4, 6 y, según el modelo, hasta 8 personas. También sillones de diferentes dimensiones.</li>
+            <li><strong>Diseños a tu gusto</strong>Adapta un modelo de nuestro muestrario o cotiza un diseño especial.</li>
           </ul>
+          <p class="quote__ship">Mueblería con envío a domicilio en Nayarit y parte de Jalisco.</p>
         </div>
 
         <form class="form" id="quote-form" novalidate>
-          <div class="field">
-            <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" required>
-            <p class="field__error" id="e-nombre">Escribe tu nombre.</p>
-          </div>
-          <div class="field">
-            <label for="f-tel">Teléfono / WhatsApp</label>
-            <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
-            <p class="field__error" id="e-tel">Escribe un teléfono de 10 dígitos.</p>
-          </div>
-          <div class="field">
-            <label for="f-tipo">Tipo de mueble</label>
-            <select id="f-tipo" name="tipo" required>
-              <option value="">Selecciona una opción</option>
-              <option>Sala</option>
-              <option>Comedor</option>
-              <option>Recámara</option>
-              <option>Cocina</option>
-              <option>Clóset / vestidor</option>
-              <option>Centro de entretenimiento</option>
-              <option>Oficina</option>
-              <option>Negocio / local comercial</option>
-              <option>Otro</option>
-            </select>
-            <p class="field__error" id="e-tipo">Elige el tipo de mueble.</p>
-          </div>
-          <div class="field">
-            <label for="f-medidas">Medidas aproximadas <span>(opcional)</span></label>
-            <input id="f-medidas" name="medidas" placeholder="Ej. 2.40 m de largo × 0.90 m de fondo">
-          </div>
-          <div class="field">
-            <label for="f-material">Material o acabado <span>(opcional)</span></label>
-            <select id="f-material" name="material">
-              <option value="">Aún no lo sé</option>
-              <option>Madera sólida</option>
-              <option>MDF / melamina</option>
-              <option>Tapizado en tela</option>
-              <option>Tapizado en piel o vinipiel</option>
-              <option>Combinado</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-tienda">Tienda más cercana</label>
-            <select id="f-tienda" name="tienda">
-              <option>Allende 63 Nte.</option>
-              <option>Av. Emilio M. González 143 Nte.</option>
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="f-msg">Describe tu idea</label>
-            <textarea id="f-msg" name="mensaje" rows="4" required placeholder="Estilo, colores, para qué espacio es, cuántas personas lo usarán…"></textarea>
-            <p class="field__error" id="e-msg">Cuéntanos un poco de tu idea.</p>
-          </div>
+          <fieldset class="form__group">
+            <legend>Tu mueble</legend>
+            <div class="field">
+              <label for="f-tipo">Tipo de mueble</label>
+              <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+                <option value="">Selecciona una opción</option>
+              <optgroup label="Sala">
+                <option>Sala</option>
+                <option>Loveseat</option>
+                <option>Sofá-cama</option>
+                <option>Sillón ocasional</option>
+                <option>Taburete</option>
+                <option>Mesa de centro</option>
+                <option>Mueble para TV</option>
+              </optgroup>
+              <optgroup label="Comedor">
+                <option>Comedor</option>
+                <option>Mesa de comedor</option>
+                <option>Sillas de comedor</option>
+                <option>Bancos para desayunador</option>
+                <option>Bufetero</option>
+              </optgroup>
+              <optgroup label="Recámara">
+                <option>Recámara</option>
+                <option>Buró</option>
+                <option>Cómoda</option>
+                <option>Tocador</option>
+                <option>Pie de cama (banco)</option>
+              </optgroup>
+              <optgroup label="Otros espacios">
+                <option>Recibidor</option>
+                <option>Librero</option>
+                <option>Escritorio</option>
+                <option>Mueble de vinos y café</option>
+              </optgroup>
+                <option>Diseño especial</option>
+              </select>
+              <p class="field__error" id="e-tipo">Elige el tipo de mueble.</p>
+            </div>
+            <div class="field">
+              <label for="f-medidas">Medidas o personas <span>(opcional)</span></label>
+              <input id="f-medidas" name="medidas" placeholder="Ej. 2.40 m o 6 personas">
+            </div>
+            <div class="field">
+              <label for="f-tela">Tela o tapiz <span>(opcional)</span></label>
+              <select id="f-tela" name="tela">
+                <option value="">Aún no lo sé</option>
+                <option>Tela</option>
+                <option>Piel o vinipiel</option>
+                <option>Quiero ver el muestrario</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-madera">Acabado de madera <span>(opcional)</span></label>
+              <select id="f-madera" name="madera">
+                <option value="">Aún no lo sé</option>
+                <option>Nogal</option>
+                <option>Parota</option>
+                <option>Encino</option>
+                <option>Roble americano</option>
+                <option>Otra tonalidad</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-msg">Describe tu idea</label>
+              <textarea id="f-msg" name="mensaje" rows="3" required aria-describedby="e-msg" placeholder="Modelo, colores, para qué espacio es…"></textarea>
+              <p class="field__error" id="e-msg">Cuéntanos un poco de tu idea.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend>Tus datos</legend>
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+              <p class="field__error" id="e-nombre">Escribe tu nombre.</p>
+            </div>
+            <div class="field">
+              <label for="f-tel">Teléfono / WhatsApp</label>
+              <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-tel">
+              <p class="field__error" id="e-tel">Escribe un teléfono de 10 dígitos.</p>
+            </div>
+            <div class="field field--full">
+              <label for="f-tienda">Tienda más cercana</label>
+              <select id="f-tienda" name="tienda">
+                <option>Allende 63 Nte.</option>
+                <option>Av. Emilio M. González 143 Nte.</option>
+              </select>
+            </div>
+          </fieldset>
+
           <div class="field--full form__foot">
             <button class="btn btn--primary btn--wide" type="submit">
               Enviar solicitud por WhatsApp
@@ -367,6 +409,6 @@
     </symbol>
   </svg>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2"></script>
 </body>
 </html>

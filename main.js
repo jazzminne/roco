@@ -46,10 +46,10 @@
   const form = document.getElementById("quote-form");
   const status = document.getElementById("form-status");
   const rules = {
-    "f-nombre": (v) => v.trim().length >= 2,
-    "f-tel": (v) => v.replace(/\D/g, "").length >= 10,
     "f-tipo": (v) => v !== "",
     "f-msg": (v) => v.trim().length >= 5,
+    "f-nombre": (v) => v.trim().length >= 2,
+    "f-tel": (v) => v.replace(/\D/g, "").length >= 10,
   };
   const check = (id) => {
     const el = document.getElementById(id);
@@ -77,13 +77,14 @@
 
     const d = Object.fromEntries(new FormData(form));
     const lines = [
-      "Hola ROCO, quiero cotizar un mueble a la medida.",
+      "Hola ROCO, quiero cotizar un mueble.",
       "",
       `*Nombre:* ${d.nombre.trim()}`,
       `*Teléfono:* ${d.telefono.trim()}`,
       `*Mueble:* ${d.tipo}`,
-      d.medidas.trim() ? `*Medidas:* ${d.medidas.trim()}` : null,
-      d.material ? `*Material:* ${d.material}` : null,
+      d.medidas.trim() ? `*Medidas o personas:* ${d.medidas.trim()}` : null,
+      d.tela ? `*Tela o tapiz:* ${d.tela}` : null,
+      d.madera ? `*Acabado de madera:* ${d.madera}` : null,
       `*Tienda:* ${d.tienda}`,
       "",
       `*Idea:* ${d.mensaje.trim()}`,
