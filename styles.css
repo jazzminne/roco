@@ -363,6 +363,10 @@ button { font: inherit; color: inherit; }
 .store__num { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
 .store h3 { font-family: var(--display); font-size: clamp(30px, 2.8vw, 39px); line-height: 1.1; letter-spacing: -.005em; margin-bottom: 8px; }
 .store__body > p:not(.store__num) { color: var(--slate); margin-bottom: 8px; }
+.store__hours { margin: 18px 0 14px; padding: 16px 0 2px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.store__hours div { margin-bottom: 12px; }
+.store__hours dt { color: var(--slate); }
+.store__hours dd { margin: 0; font-weight: 500; }
 .store__links { display: flex; flex-wrap: wrap; column-gap: 28px; }
 
 /* ---------- footer ---------- */
