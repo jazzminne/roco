@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-sofa-800.webp 800w, img/hero-sofa-1207.webp 1207w" imagesizes="(max-width: 960px) max(100vw, 78svh), max(58vw, 78svh)">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="img/sala-u-600.webp 600w, img/sala-u.webp 864w" imagesizes="(max-width: 960px) 78vw, max(35vw, 62svh)">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -177,7 +177,7 @@
   }
   </script>
 </head>
-<body>
+<body class="con-riel">
   <a class="skip" href="#main">Saltar al contenido</a>
 
   <!-- ============ HEADER ============ -->
@@ -220,28 +220,31 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__word" aria-hidden="true"><span class="is-on" style="--s:27">Salas</span></div>
+      <div class="hero__line" aria-hidden="true"><i></i></div>
+
       <div class="hero__stage">
-        <img src="img/hero-sofa-1207.webp"
-             srcset="img/hero-sofa-800.webp 800w, img/hero-sofa-1207.webp 1207w"
-             sizes="(max-width: 960px) max(100vw, 78svh), max(58vw, 78svh)" width="1207" height="1561"
-             alt="Sala con sofá en tono café grisáceo, mesa de centro de madera oscura y un cuadro abstracto en la pared" fetchpriority="high">
+      <div class="hero__big">
+        <div class="hero__layer is-on"><img src="img/sala-u.webp" srcset="img/sala-u-600.webp 600w, img/sala-u.webp 864w" sizes="(max-width: 960px) 78vw, max(35vw, 62svh)" width="864" height="1152" alt="Sala modular en U en tono arena con mesa de centro de cristal y madera" fetchpriority="high"></div>
       </div>
-      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__small">
+        <div class="hero__layer is-on"><img src="img/nosotros-sala-800.webp" width="800" height="600" alt="Sala modular gris con chaise y mesa de centro redonda"></div>
+      </div>
+      </div>
+
+      <a class="hero__circle" href="#cotizar">
+        <span>Cotizar <br>mi mueble</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
 
       <div class="hero__content">
-        <p class="hero__kicker reveal" style="--d:.2s">Mueblería &amp; interiorismo · Ixtlán del Río</p>
-        <h1 id="hero-title" class="hero__title">
-          <span class="reveal" style="--d:.35s">Muebles que dan</span>
-          <span class="reveal" style="--d:.5s">estilo a tu hogar</span>
-        </h1>
-        <p class="hero__lead reveal" style="--d:.8s">Encuentra salas, comedores, recámaras y artículos de decoración en Mueblería Roco. Visítanos en Ixtlán del Río. Envíos a todo Nayarit y parte de Jalisco.</p>
-        <div class="hero__actions reveal" style="--d:1s">
-          <a class="btn btn--primary" href="#cotizar">
-            Cotizar mi mueble
-            <span class="btn__chip" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="btn btn--glass" href="#contacto">Ver tiendas</a>
-        </div>
+        <h1 id="hero-title" class="hero__title reveal" style="--d:.2s">Muebles que dan estilo a tu hogar</h1>
+        <p class="hero__lead reveal" style="--d:.35s">Encuentra salas, comedores, recámaras y artículos de decoración en Mueblería Roco. Visítanos en Ixtlán del Río. Envíos a todo Nayarit y parte de Jalisco.</p>
+        <a class="hero__link reveal" style="--d:.5s" href="#contacto">Ver tiendas</a>
+      </div>
+
+      <div class="hero__pager" role="group" aria-label="Fotos por categoría" hidden>
+        <button type="button" class="hero__pause" aria-label="Pausar el cambio de fotos"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="ico-pausa" d="M4 2h2.6v12H4zM9.4 2H12v12H9.4z"/><path class="ico-sigue" d="M4 2l9 6-9 6z"/></svg></button>
       </div>
     </section>
 
@@ -583,6 +586,6 @@
     </symbol>
   </svg>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>

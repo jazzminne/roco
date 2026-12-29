@@ -38,12 +38,12 @@ function pagina(array $o, string $main): void {
 <?php if ($o['ld']): ?>  <script type="application/ld+json"><?= json_encode($o['ld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endif; ?>
 </head>
-<body<?= $o['vista'] ? ' class="es-vista"' : '' ?>>
+<body class="con-riel<?= $o['vista'] ? ' es-vista' : '' ?>">
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="header"><div class="header__bar">
     <nav class="header__side" aria-label="Secciones"><?= $ligas ?></nav>
     <a class="logo" href="/"><img src="/img/logo-roco.png" alt="ROCO mueblería &amp; interiorismo, ir al inicio" width="819" height="288"></a>
-    <nav class="header__side header__side--right" aria-label="Blog y contacto"><a href="/blog/" aria-current="page">Blog</a><a href="/#contacto">Contacto</a><a href="tel:+523241063196">324 106 3196</a></nav>
+    <nav class="header__side header__side--right" aria-label="Blog y contacto"><a href="/blog/" aria-current="page">Blog</a><a href="/#contacto">Contacto</a><a class="header__phone" href="tel:+523241063196">324 106 3196</a></nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
   </div>
   <div class="menu" id="menu"><?= $ligas ?><a href="/blog/">Blog</a><a href="/#contacto">Contacto</a></div></header>

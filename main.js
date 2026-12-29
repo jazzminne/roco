@@ -42,6 +42,109 @@
     }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
   }
 
+  // Hero: cada 5.5 s cambian la palabra y las dos fotos
+  (() => {
+    const hero = document.querySelector(".hero");
+    const [word, big, small, pager, line] = ["word", "big", "small", "pager", "line i"].map((c) => hero.querySelector(".hero__" + c));
+    const pause = hero.querySelector(".hero__pause");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const EASE = "cubic-bezier(.16,1,.3,1)", WIPE = "cubic-bezier(.77,0,.175,1)", TIME = 5500;
+    // palabra, tamaño vertical (% del alto), foto grande [600, completa, ancho], foto chica, estilo de la chica
+    const scenes = [
+      { word: "Salas" },
+      { word: "Comedores", s: 17, big: ["comedor-negro-dorado-ixtlan-del-rio", 864, "Comedor de cristal con base dorada y sillas negras"], small: ["comedor-cristal-sillas-grises-ixtlan-del-rio-600", "Comedor de cristal con sillas grises"], css: "object-position:50% 72%" },
+      { word: "Recámaras", s: 17, big: ["recamara", 864, "Recámara con cabecera capitonada en gris oscuro"], small: ["recamara", "Detalle del buró y la cabecera"], css: "object-position:100% 52%;transform:scale(1.7);transform-origin:100% 55%" },
+      { word: "Decoración", s: 16, big: ["fondo-comoda", 1201, "Cómoda de madera con cuadro y piezas decorativas doradas"], small: ["nosotros-mueble-tv", "Mueble de madera con lámpara y figuras decorativas"] },
+    ];
+    let now = 0, timer, stopped = calm, visible = true;
+
+    const layer = (box, attrs, alt, css) => {
+      const div = document.createElement("div");
+      div.className = "hero__layer";
+      const img = new Image();
+      img.alt = alt;
+      if (css) img.style.cssText = css;
+      Object.assign(img, attrs);
+      div.append(img);
+      box.append(div);
+      return img.decode().catch(() => {});
+    };
+    const sync = () => { if (timer) stopped || !visible || document.hidden ? timer.pause() : timer.play(); };
+    const count = () => {
+      timer?.cancel();
+      if (calm) return;
+      timer = line.animate({ transform: ["scaleY(0)", "scaleY(1)"] }, { duration: TIME, fill: "forwards" });
+      timer.onfinish = () => go((now + 1) % scenes.length);
+      sync();
+    };
+    const go = async (i) => {
+      if (i === now) return;
+      await scenes[i].ready;
+      const old = now;
+      now = i;
+      [big, small].forEach((box, k) => [...box.children].forEach((l, n) => {
+        l.classList.toggle("is-prev", n === old);
+        l.classList.toggle("is-on", n === i);
+        if (n !== i) return;
+        if (calm) { l.animate({ opacity: [0, 1] }, 250); return; }
+        const t = { duration: 950, delay: k * 130, easing: WIPE, fill: "backwards" };
+        l.animate({ clipPath: [k ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)", "inset(0)"] }, t);
+        l.firstChild.animate({ scale: [1.14, 1] }, { ...t, duration: 1500, easing: EASE });
+      }));
+      const shift = (v) => (innerWidth > 960 ? `0 ${v}px` : `${-v}px 0`);
+      [...word.children].forEach((w, n) => {
+        w.classList.toggle("is-on", n === i);
+        if (calm) return;
+        if (n === old) w.animate({ opacity: [1, 0], translate: ["0 0", shift(-40)] }, { duration: 300, easing: "ease-out" });
+        if (n === i) w.animate({ opacity: [0, 1], translate: [shift(90), "0 0"] }, { duration: 900, delay: 260, easing: EASE, fill: "backwards" });
+      });
+      pager.querySelectorAll("[data-i]").forEach((b, n) => b.setAttribute("aria-current", String(n === i)));
+      count();
+    };
+
+    scenes.forEach((s, i) => {
+      if (i) {
+        const span = document.createElement("span");
+        span.textContent = s.word;
+        span.style.setProperty("--s", s.s);
+        word.append(span);
+      }
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.word;
+      b.dataset.i = i;
+      b.setAttribute("aria-current", String(i === 0));
+      pager.append(b);
+    });
+    pager.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.i) { go(+b.dataset.i); return; }
+      stopped = !stopped;
+      pager.classList.toggle("is-paused", stopped);
+      pause.setAttribute("aria-label", stopped ? "Reanudar el cambio de fotos" : "Pausar el cambio de fotos");
+      sync();
+    });
+    pause.hidden = calm;
+
+    // las demás fotos se piden cuando la página ya cargó, para no hacerla más lenta
+    const start = () => {
+      scenes.forEach((s) => {
+        if (!s.big) return;
+        const [name, w, alt] = s.big;
+        s.ready = Promise.all([
+          layer(big, { sizes: "(max-width: 960px) 78vw, max(35vw, 62svh)", srcset: `img/${name}-600.webp 600w, img/${name}.webp ${w}w`, src: `img/${name}.webp` }, alt),
+          layer(small, { src: `img/${s.small[0]}.webp` }, s.small[1], s.css),
+        ]);
+      });
+      pager.hidden = false;
+      document.addEventListener("visibilitychange", sync);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .2 }).observe(hero);
+      count();
+    };
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  })();
+
   // Formulario → WhatsApp, con validación en línea (al salir de cada campo)
   const form = document.getElementById("quote-form");
   const status = document.getElementById("form-status");
