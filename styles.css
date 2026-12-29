@@ -450,6 +450,7 @@ button { font: inherit; color: inherit; }
   .menu.is-open a:nth-child(3) { transition-delay: .1s; }
   .menu.is-open a:nth-child(4) { transition-delay: .15s; }
   .menu.is-open a:nth-child(5) { transition-delay: .2s; }
+  .menu.is-open a:nth-child(6) { transition-delay: .25s; }
 
   /* hero: la foto llena la pantalla, con el texto arriba, sobre el muro */
   .hero { justify-content: flex-start; }

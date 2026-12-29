@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /panel-blog/
+
+Sitemap: https://www.rocomuebleria.com/sitemap.xml
+Sitemap: https://www.rocomuebleria.com/blog/sitemap.xml
