@@ -239,8 +239,12 @@ button { font: inherit; color: inherit; }
 .statement__text em { font-style: normal; color: var(--sage); }
 .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
 .gallery .photo { aspect-ratio: 3 / 4; }
-/* segunda fila: dos fotos horizontales a la misma altura, sin recorte */
-.gallery-wide { display: grid; grid-template-columns: 1.8667fr 1.3333fr; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(12px, 1.6vw, 22px); }
+/* salas y comedores intercalados: cada fila a la misma altura, salas sin recorte y comedores en cuadro */
+.gallery-wide { display: grid; grid-template-columns: 1.8667fr 1fr; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(12px, 1.6vw, 22px); }
+.gallery-wide--alt { grid-template-columns: 1fr 1.3333fr; }
+.photo--square { aspect-ratio: 1; }
+.photo--square img { object-position: 50% 88%; }
+@media (min-width: 601px) { .gallery-wide--alt .photo--square { order: -1; } }
 .gallery .photo:first-child { aspect-ratio: auto; position: relative; }
 .gallery .photo:first-child img { position: absolute; inset: 0; object-position: 50% 100%; }
 
