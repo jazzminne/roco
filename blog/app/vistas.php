@@ -51,6 +51,11 @@ function pagina(array $o, string $main): void {
   <footer class="footer"><div class="wrap footer__grid">
     <a class="logo logo--footer" href="/"><img src="/img/logo-roco.png" alt="ROCO mueblería &amp; interiorismo" width="819" height="288" loading="lazy"></a>
     <nav class="footer__nav" aria-label="Pie de página"><?= $ligas ?><a href="/blog/">Blog</a><a href="/#contacto">Contacto</a></nav>
+    <div class="footer__social">
+      <p>Síguenos en redes</p>
+      <a href="https://www.facebook.com/muebleriaROCOIxtlan" target="_blank" rel="noopener" aria-label="Facebook de Mueblería Roco"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.25-.1-2.4-.1-2.4 0-4 1.45-4 4.1v2.3H7.7V13h2.7v8z"/></svg></a>
+      <a href="https://www.instagram.com/muebleriaroco/" target="_blank" rel="noopener" aria-label="Instagram de Mueblería Roco"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.6"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.7" cy="7.3" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+    </div>
     <p class="footer__copy">© <?= date('Y') ?> ROCO DESIGN · Ixtlán del Río, Nayarit</p>
   </div></footer>
   <a class="wa-float" href="<?= e($wa) ?>" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
