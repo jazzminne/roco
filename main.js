@@ -49,11 +49,11 @@
     const pause = hero.querySelector(".hero__pause");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const EASE = "cubic-bezier(.16,1,.3,1)", WIPE = "cubic-bezier(.77,0,.175,1)", TIME = 5500;
-    // palabra, tamaño vertical (% del alto), foto grande [600, completa, ancho], foto chica, estilo de la chica
+    // palabra, tamaño vertical (% del alto), foto grande [nombre, ancho, alt, estilo], foto chica, estilo de la chica
     const scenes = [
       { word: "Salas" },
       { word: "Comedores", s: 17, big: ["comedor-negro-dorado-ixtlan-del-rio", 864, "Comedor de cristal con base dorada y sillas negras"], small: ["comedor-cristal-sillas-grises-ixtlan-del-rio-600", "Comedor de cristal con sillas grises"], css: "object-position:50% 72%" },
-      { word: "Recámaras", s: 17, big: ["recamara", 864, "Recámara con cabecera capitonada en gris oscuro"], small: ["recamara", "Detalle del buró y la cabecera"], css: "object-position:100% 52%;transform:scale(1.7);transform-origin:100% 55%" },
+      { word: "Recámaras", s: 17, big: ["recamara-madera-banca-ixtlan-del-rio", 738, "Recámara de madera con cabecera, buró, tocador con espejo y banca tapizada en Mueblería Roco, Ixtlán del Río", "object-position:100% 50%"], sizes: "(max-width: 960px) 78vw, max(35vw, 74svh)", small: ["recamara", "Detalle del buró y la cabecera"], css: "object-position:100% 52%;transform:scale(1.7);transform-origin:100% 55%" },
       { word: "Decoración", s: 16, big: ["palmera-decorativa-maceta-negra", 756, "Palmera decorativa en maceta negra con piedras blancas, junto a una mesa auxiliar dorada y un espejo ovalado"], small: ["nosotros-mueble-tv", "Mueble de madera con lámpara y figuras decorativas"] },
     ];
     let now = 0, timer, stopped = calm, visible = true;
@@ -131,9 +131,9 @@
     const start = () => {
       scenes.forEach((s) => {
         if (!s.big) return;
-        const [name, w, alt] = s.big;
+        const [name, w, alt, css] = s.big;
         s.ready = Promise.all([
-          layer(big, { sizes: "(max-width: 960px) 78vw, max(35vw, 62svh)", srcset: `img/${name}-600.webp 600w, img/${name}.webp ${w}w`, src: `img/${name}.webp` }, alt),
+          layer(big, { sizes: s.sizes || "(max-width: 960px) 78vw, max(35vw, 62svh)", srcset: `img/${name}-600.webp 600w, img/${name}.webp ${w}w`, src: `img/${name}.webp` }, alt, css),
           layer(small, { src: `img/${s.small[0]}.webp` }, s.small[1], s.css),
         ]);
       });
