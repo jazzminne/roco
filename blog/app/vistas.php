@@ -5,7 +5,7 @@ declare(strict_types=1);
 const FLECHA = '<span class="btn__chip" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
 function pagina(array $o, string $main): void {
-    $o += ['desc' => '', 'url' => '', 'og' => '/img/compartir.jpg', 'tipo' => 'website', 'indexar' => true, 'ld' => null, 'vista' => false];
+    $o += ['desc' => '', 'url' => '', 'og' => '/img/compartir-sala-gris.jpg', 'tipo' => 'website', 'indexar' => true, 'ld' => null, 'vista' => false];
     header('Content-Type: text/html; charset=utf-8');
     if (!$o['vista']) header('Cache-Control: no-cache');
     $ligas = '<a href="/#nosotros">Nosotros</a><a href="/#colecciones">Colecciones</a><a href="/#cotizar">Cotización</a>';
@@ -110,7 +110,7 @@ function ver_articulo(array $a, bool $vista = false): void {
         . '<section class="art-cta"><div class="wrap"><div><h2>¿Ya tienes una idea?</h2><p>Cuéntanos qué mueble buscas y te ayudamos a elegir telas y colores.</p></div><div class="hero__actions"><a class="btn btn--primary" href="' . e($wa) . '" target="_blank" rel="noopener">Cotizar por WhatsApp' . FLECHA . '</a><a class="btn btn--glass" href="/#contacto">Ver tiendas</a></div></div></section>';
     if (!$vista && $mas = publicados(2, 0, $a['slug'])) $h .= '<section class="wrap mas"><h2>Sigue leyendo</h2><div class="notas">' . implode('', array_map(fn($x) => nota($x, 'h3'), $mas)) . '</div></section>';
     $url = '/blog/' . $a['slug'];
-    $og = str_starts_with($a['foto'], '/blog/fotos/') ? str_replace('.webp', '-og.jpg', $a['foto']) : '/img/compartir.jpg';
+    $og = str_starts_with($a['foto'], '/blog/fotos/') ? str_replace('.webp', '-og.jpg', $a['foto']) : '/img/compartir-sala-gris.jpg';
     $negocio = ['@type' => 'Organization', 'name' => 'Mueblería Roco', 'url' => DOMINIO . '/', 'logo' => ['@type' => 'ImageObject', 'url' => DOMINIO . '/img/logo-roco.png']];
     pagina(['titulo' => ($a['gtitulo'] ?: $a['titulo']) . ' | Mueblería Roco', 'desc' => $a['gdesc'], 'url' => $vista ? '' : $url, 'og' => $og, 'tipo' => 'article', 'indexar' => !$vista, 'vista' => $vista,
         'ld' => $vista ? null : ['@context' => 'https://schema.org', '@graph' => [
