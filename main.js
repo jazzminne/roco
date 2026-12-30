@@ -54,7 +54,7 @@
       { word: "Salas" },
       { word: "Comedores", s: 17, big: ["comedor-negro-dorado-ixtlan-del-rio", 864, "Comedor de cristal con base dorada y sillas negras"], small: ["comedor-cristal-sillas-grises-ixtlan-del-rio-600", "Comedor de cristal con sillas grises"], css: "object-position:50% 72%" },
       { word: "Recámaras", s: 17, big: ["recamara", 864, "Recámara con cabecera capitonada en gris oscuro"], small: ["recamara", "Detalle del buró y la cabecera"], css: "object-position:100% 52%;transform:scale(1.7);transform-origin:100% 55%" },
-      { word: "Decoración", s: 16, big: ["fondo-comoda", 1201, "Cómoda de madera con cuadro y piezas decorativas doradas"], small: ["nosotros-mueble-tv", "Mueble de madera con lámpara y figuras decorativas"] },
+      { word: "Decoración", s: 16, big: ["palmera-decorativa-maceta-negra", 756, "Palmera decorativa en maceta negra con piedras blancas, junto a una mesa auxiliar dorada y un espejo ovalado"], small: ["nosotros-mueble-tv", "Mueble de madera con lámpara y figuras decorativas"] },
     ];
     let now = 0, timer, stopped = calm, visible = true;
 
